@@ -1,0 +1,895 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Harsha Kondapalli · Nexora Labs — Your Stack, Our Code</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="f8841c86f3e872eb===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FFB800',
+        'on-primary': '#0B0F17',
+        'primary-hover': '#FFC933',
+        'surface': '#0B0F17',
+        'surface-card': '#131A26',
+        'surface-elevated': '#1B2434',
+        'on-surface': '#F4F6FA',
+        'on-surface-muted': '#94A3B8',
+        'border-subtle': '#243044',
+        'border-strong': '#364663',
+        'accent-teal': '#2DD4BF',
+        'error': '#FF5449',
+        'on-error': '#0B0F17',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-md': '64px',
+        'section-lg': '96px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Syne"', 'sans-serif'],
+        'headline': ['"Syne"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['72px', { lineHeight: '74px', letterSpacing: '-2.2px', fontWeight: '800' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.8px', fontWeight: '800' }],
+        'display-lg': ['52px', { lineHeight: '56px', letterSpacing: '-1.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.6px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '40px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '28px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '500' }],
+        'mono-xs': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    details summary::-webkit-details-marker { display: none; }
+  </style>
+</head>
+<body id="top" class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- STICKY NAVIGATION -->
+    <header class="sticky top-0 z-50 bg-surface border-b border-border-subtle">
+      <div class="max-w-[1280px] mx-auto px-5 md:px-8 h-20 flex items-center justify-between gap-6">
+        <a href="#top" class="flex flex-col items-start gap-1 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-DEFAULT">
+          <span class="font-headline text-title-md text-on-surface group-hover:text-primary leading-none transition-colors duration-state-change" data-design-text-token="title-md">Harsha Kondapalli</span>
+          <div class="flex items-center gap-2">
+            <span class="font-mono text-mono-xs text-primary leading-none" data-design-text-token="mono-xs">Nexora Labs</span>
+            <span class="w-5 h-5 bg-surface-card border border-border-subtle group-hover:border-primary rounded-sm inline-flex items-center justify-center transition-colors duration-state-change" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
+                <path d="M5 19V5L13 15V5" stroke="#F4F6FA" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M16 5V19H21" stroke="#FFB800" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </span>
+          </div>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-8">
+          <a href="#work" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">Work</a>
+          <a href="#services" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">Services</a>
+          <a href="#process" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">Process</a>
+          <a href="#about" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">About</a>
+          <a href="#contact" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <!-- COMPONENT: button-with-icon -->
+          <a href="#contact" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-1.5 bg-primary text-on-primary hover:bg-primary-hover px-5 py-2.5 rounded-full font-label text-label-lg whitespace-nowrap shrink-0 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-lg">Book a Call</span>
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_outward</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- HERO SECTION -->
+      <section class="max-w-[1280px] mx-auto px-5 md:px-8 pt-12 pb-16 md:pt-20 md:pb-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Left Copy -->
+          <div class="lg:col-span-7 flex flex-col items-start gap-7">
+            <!-- COMPONENT: badge-status -->
+            <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-2.5 bg-surface-card border border-border-subtle px-4 py-2 rounded-full">
+              <span class="relative flex h-2.5 w-2.5" aria-hidden="true">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary"></span>
+              </span>
+              <span class="font-mono text-mono-xs text-primary" data-design-text-token="mono-xs">Contact me to discuss availability</span>
+            </span>
+
+            <h1 class="font-headline text-display-lg-mobile md:text-display-lg uppercase text-on-surface text-balance" data-design-text-token="display-lg">
+              BUILDING<br>
+              DIGITAL<br>
+              EXPERIENCES<br>
+              THAT <span class="text-primary">MATTER.</span>
+            </h1>
+
+            <p class="font-body text-body-lg text-on-surface-muted max-w-prose text-pretty" data-design-text-token="body-lg">
+              I design and build fast, modern websites and web apps for startups and small businesses, from first idea to launch.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-4 pt-1">
+              <!-- COMPONENT: button-primary -->
+              <a href="#contact" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 bg-primary text-on-primary hover:bg-primary-hover px-6 py-3.5 rounded-DEFAULT font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span data-design-text-token="label-lg">Book a Free Call</span>
+              </a>
+
+              <!-- COMPONENT: button-secondary -->
+              <a href="#work" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 bg-surface-card text-on-surface border border-border-subtle hover:border-primary hover:text-primary px-6 py-3.5 rounded-DEFAULT font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span data-design-text-token="label-lg">View My Work</span>
+              </a>
+            </div>
+
+            <div class="flex items-center gap-3 pt-2">
+              <span class="font-mono text-mono-sm text-on-surface-muted" data-design-text-token="mono-sm">India (IST) · Nexora Labs</span>
+              <span class="text-border-strong" aria-hidden="true">/</span>
+              <span class="font-mono text-mono-sm text-on-surface-muted" data-design-text-token="mono-sm">Your Stack, Our Code</span>
+            </div>
+          </div>
+
+          <!-- Right Visual: 3D Translucent Glass Screens & Amber-Gold/Teal Circuitry -->
+          <div class="lg:col-span-5">
+            <div class="relative bg-surface-card border border-border-subtle rounded-DEFAULT p-3">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAIMg-XOxO5Kx-6HQwYvI5atRXGHvAnrBcqfQP-52aZDF95oKikd630wtT-jRd7lfJebnd54XBXh2of5gncYlrraKRCIte7EufME134NaJZfvqVioP6ExnqCpw_XjZHEsacLS4MKN1oGlwwQ2D0TWO0Hj0uRmfJ2vhipf6lepdnPLRR_iDWUPXepfN0B1DxwPIwLNB4Gb7G9cYwjfQ_4cJKw3YqpamZ3uJeeTyek4Il5DBHRWMPfZc2g38JugpSmeY" alt="Abstract 3D composition of layered translucent glass screens with thin amber-gold and teal circuit lines" class="w-full aspect-square object-cover rounded-sm" data-stitch-original-src="dc389afdf9616371===../../images/hero_3d_screens_amber.jpg">
+              <div class="mt-3 flex items-center justify-between px-2 py-1">
+                <span class="font-mono text-mono-xs text-on-surface-muted" data-design-text-token="mono-xs">SYSTEM_ARCH // V2.6</span>
+                <span class="font-mono text-mono-xs text-primary" data-design-text-token="mono-xs">FULL-STACK DELIVERY</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="mt-16 pt-6 border-t border-border-subtle flex items-center justify-between">
+          <a href="#work" class="inline-flex items-center gap-2 font-mono text-mono-xs text-on-surface-muted hover:text-primary transition-colors duration-state-change" data-design-text-token="mono-xs">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">south</span>
+            <span>SCROLL TO EXPLORE SELECTED WORK</span>
+          </a>
+          <span class="font-mono text-mono-xs text-on-surface-muted hidden sm:inline" data-design-text-token="mono-xs">01 / 06</span>
+        </div>
+      </section>
+
+      <!-- SELECTED WORK SECTION -->
+      <section id="work" class="max-w-[1280px] mx-auto px-5 md:px-8 py-16 md:py-24 border-t border-border-subtle">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div>
+            <span class="font-mono text-mono-xs text-primary block mb-3" data-design-text-token="mono-xs">PORTFOLIO // FEATURED BUILDS</span>
+            <h2 class="font-headline text-display-lg-mobile md:text-display-lg uppercase text-on-surface" data-design-text-token="display-lg">SELECTED WORK</h2>
+          </div>
+          <p class="font-body text-body-md text-on-surface-muted max-w-md text-pretty" data-design-text-token="body-md">
+            Production websites and web applications shipped for local businesses and early-stage teams.
+          </p>
+        </div>
+
+        <!-- Asymmetric 7/5 Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <!-- Featured Card: Sri Bounce Ladies Parlour -->
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="lg:col-span-7 bg-surface-card border border-border-subtle hover:border-border-strong rounded-DEFAULT p-6 flex flex-col justify-between gap-6 transition-colors duration-state-change">
+            <div class="flex flex-col gap-5">
+              <div class="overflow-hidden rounded-sm border border-border-subtle bg-surface">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAikJVHw9Hir6rqC7-VhTlHmQiGsoZFimfBsP6uuV0ZrMghCPH5L1UqVgYx2AZZ5-PKX-o8VWA-5VPjLGJRJTKggxtDX9KrEWlsUVdmY55dVSezFg2W9pUVOrsJjZbDA5jbeQczfUVSnhNFOklz4QVnMe7vFam1YrCCQc83Jd2eMSVIxYvGFfoJLKV0fxKwRJ4LIoI71GUWuls7yfoc3JnSbtqmKpcDufo-n68dIBkUfVySTwB887X2jtDOgD0" alt="Sri Bounce Ladies Parlour website preview showing services, festive packages, and online booking" class="w-full aspect-video object-cover" data-stitch-original-src="bb88a903017304a9===../../images/project_sri_bounce.jpg">
+              </div>
+              <header class="flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-4">
+                  <h3 class="font-headline text-headline-lg-mobile md:text-headline-md text-on-surface" data-design-text-token="headline-md">Sri Bounce Ladies Parlour</h3>
+                  <span class="font-mono text-mono-xs text-primary" data-design-text-token="mono-xs">FEATURED</span>
+                </div>
+                <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">
+                  A beauty parlour website with services, festive packages and online appointment booking.
+                </p>
+              </header>
+              <div class="flex flex-wrap gap-2">
+                <span class="font-mono text-mono-xs text-on-surface-muted bg-surface border border-border-subtle px-3 py-1 rounded-full" data-design-text-token="mono-xs">NEXT.JS</span>
+                <span class="font-mono text-mono-xs text-on-surface-muted bg-surface border border-border-subtle px-3 py-1 rounded-full" data-design-text-token="mono-xs">TAILWIND CSS</span>
+                <span class="font-mono text-mono-xs text-on-surface-muted bg-surface border border-border-subtle px-3 py-1 rounded-full" data-design-text-token="mono-xs">BOOKING SYSTEM</span>
+              </div>
+            </div>
+
+            <footer class="flex flex-wrap items-center gap-3 pt-4 border-t border-border-subtle">
+              <a href="https://sribounceladiesparlour-website.vercel.app/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-primary text-on-primary hover:bg-primary-hover px-4 py-2.5 rounded-DEFAULT font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
+                <span>Live Demo</span>
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_outward</span>
+              </a>
+              <a href="https://github.com/harshakondapalli07?tab=repositories" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-surface text-on-surface border border-border-subtle hover:border-primary hover:text-primary px-4 py-2.5 rounded-DEFAULT font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
+                <span>GitHub</span>
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_outward</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Right Column: Two Smaller Project Cards -->
+          <div class="lg:col-span-5 flex flex-col gap-6">
+            <!-- Placeholder Project 2 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex-1 bg-surface-card border border-border-subtle hover:border-border-strong rounded-DEFAULT p-5 flex flex-col justify-between gap-4 transition-colors duration-state-change">
+              <div class="flex flex-col gap-4">
+                <div class="overflow-hidden rounded-sm border border-border-subtle bg-surface">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBFARdmQ1Jzlf3yqGstjfqZVUGwvK0Y9lcdQBLp73eWSJlCQkr3Fiz5OXHU3LIdJxpOZ5w1zdg6zAR2CBjW6juD5UeE0HNbYAam5HAcFYYRuRatA676j0j4YSEi7XCVKJUrJCEUhFnAE_J3QN3PLbOjOQPLzisfPLEleeJ-pefVwaP3zBaXGincObnPohcubOOO63M1XYCNpBJggZA7CfKE3RZsUNjvjz1NbhNjpAPCFOO6fLQ0lQG0tycRLK51qbY" alt="PulseMetrics SaaS analytics dashboard preview" class="w-full h-40 object-cover" data-stitch-original-src="9d82a7bbccea15f5===../../images/project_saas_analytics.jpg">
+                </div>
+                <header class="flex flex-col gap-1.5">
+                  <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">PulseMetrics Dashboard</h3>
+                  <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+                    Real-time SaaS analytics workspace with custom cohort tracking and reporting.
+                  </p>
+                </header>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <span class="font-mono text-mono-xs text-on-surface-muted bg-surface border border-border-subtle px-3 py-1 rounded-full" data-design-text-token="mono-xs">REACT</span>
+                <span class="font-mono text-mono-xs text-on-surface-muted bg-surface border border-border-subtle px-3 py-1 rounded-full" data-design-text-token="mono-xs">TYPESCRIPT</span>
+                <span class="font-mono text-mono-xs text-on-surface-muted bg-surface border border-border-subtle px-3 py-1 rounded-full" data-design-text-token="mono-xs">NODE.JS</span>
+              </div>
+            </article>
+
+            <!-- Placeholder Project 3 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex-1 bg-surface-card border border-border-subtle hover:border-border-strong rounded-DEFAULT p-5 flex flex-col justify-between gap-4 transition-colors duration-state-change">
+              <div class="flex flex-col gap-4">
+                <div class="overflow-hidden rounded-sm border border-border-subtle bg-surface">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrD4_cTotMbs5jHI2A1wRhS-e9t4sACjUPyUqiig_kjvibruFrNCo4d7rLcVBjVEmH_zE0SoRofdDBLx1i7-BMNNPsUudDGaVRg9-fzYnI8ZDlbRpOkIIzGaaCG24v8l7qhte-PMAyrBbjczKhLRJZ9j1QgFH0-4eaLaUQHt63TP54XCBNI7S5s7_fOtDD180gPJWt8zi6iI-G85IK4tCjEYPr0LaaRQxWG6MqGrj604SbWJOSMUxO4coBm5y19S3AXZzg" alt="VervePay editorial startup landing page preview" class="w-full h-40 object-cover" data-stitch-original-src="dba42dd5f914b687===../../images/project_fintech_landing.jpg">
+                </div>
+                <header class="flex flex-col gap-1.5">
+                  <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">VervePay Studio</h3>
+                  <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+                    Editorial product landing page engineered for sub-second load times and conversions.
+                  </p>
+                </header>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <span class="font-mono text-mono-xs text-on-surface-muted bg-surface border border-border-subtle px-3 py-1 rounded-full" data-design-text-token="mono-xs">ASTRO</span>
+                <span class="font-mono text-mono-xs text-on-surface-muted bg-surface border border-border-subtle px-3 py-1 rounded-full" data-design-text-token="mono-xs">TAILWIND</span>
+                <span class="font-mono text-mono-xs text-on-surface-muted bg-surface border border-border-subtle px-3 py-1 rounded-full" data-design-text-token="mono-xs">SEO</span>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="mt-10 flex items-center justify-between flex-wrap gap-4">
+          <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+            Need a custom website or web app shipped cleanly?
+          </p>
+          <a href="#contact" class="inline-flex items-center gap-2 font-label text-label-lg text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm" data-design-text-token="label-lg">
+            <span>Book a Call</span>
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- SERVICES SECTION -->
+      <section id="services" class="max-w-[1280px] mx-auto px-5 md:px-8 py-16 md:py-24 border-t border-border-subtle">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div>
+            <span class="font-mono text-mono-xs text-primary block mb-3" data-design-text-token="mono-xs">CAPABILITIES // WHAT I BUILD</span>
+            <h2 class="font-headline text-display-lg-mobile md:text-display-lg uppercase text-on-surface" data-design-text-token="display-lg">SERVICES</h2>
+          </div>
+          <p class="font-body text-body-md text-on-surface-muted max-w-md text-pretty" data-design-text-token="body-md">
+            Focused, transparent engagements built around your launch timeline and product goals.
+          </p>
+        </div>
+
+        <!-- Asymmetric 12-Col Grid (7/5 then 5/7) -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
+          <!-- Service 1 (7 cols) -->
+          <article class="md:col-span-7 bg-surface-card border border-border-subtle hover:border-primary rounded-DEFAULT p-7 flex flex-col justify-between gap-6 transition-colors duration-state-change">
+            <div class="flex flex-col gap-4">
+              <div class="flex items-center justify-between gap-4">
+                <div class="w-11 h-11 bg-surface border border-border-subtle rounded-DEFAULT flex items-center justify-center text-primary">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">web</span>
+                </div>
+                <span class="font-mono text-mono-xs text-on-surface-muted bg-surface border border-border-subtle px-3 py-1 rounded-full" data-design-text-token="mono-xs">TIMELINE: 1–3 WEEKS</span>
+              </div>
+              <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Website Development</h3>
+              <p class="font-body text-body-md text-on-surface-muted max-w-prose" data-design-text-token="body-md">
+                Custom marketing sites, portfolios, and local business websites built with clean code and responsive layouts that convert visitors into leads.
+              </p>
+            </div>
+            <a href="#contact" data-service-pick="Website Development" class="service-discuss inline-flex items-center gap-2 font-label text-label-lg text-primary hover:underline w-fit" data-design-text-token="label-lg">
+              <span>Discuss this project</span>
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_forward</span>
+            </a>
+          </article>
+
+          <!-- Service 2 (5 cols) -->
+          <article class="md:col-span-5 bg-surface-card border border-border-subtle hover:border-primary rounded-DEFAULT p-7 flex flex-col justify-between gap-6 transition-colors duration-state-change">
+            <div class="flex flex-col gap-4">
+              <div class="flex items-center justify-between gap-4">
+                <div class="w-11 h-11 bg-surface border border-border-subtle rounded-DEFAULT flex items-center justify-center text-primary">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">deployed_code</span>
+                </div>
+                <span class="font-mono text-mono-xs text-on-surface-muted bg-surface border border-border-subtle px-3 py-1 rounded-full" data-design-text-token="mono-xs">TIMELINE: 3–6 WEEKS</span>
+              </div>
+              <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Web Applications</h3>
+              <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+                Interactive dashboards, booking portals, and full-stack React/Next.js apps with databases, auth, and clean APIs.
+              </p>
+            </div>
+            <a href="#contact" data-service-pick="Web Applications" class="service-discuss inline-flex items-center gap-2 font-label text-label-lg text-primary hover:underline w-fit" data-design-text-token="label-lg">
+              <span>Discuss this project</span>
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_forward</span>
+            </a>
+          </article>
+
+          <!-- Service 3 (5 cols) -->
+          <article class="md:col-span-5 bg-surface-card border border-border-subtle hover:border-primary rounded-DEFAULT p-7 flex flex-col justify-between gap-6 transition-colors duration-state-change">
+            <div class="flex flex-col gap-4">
+              <div class="flex items-center justify-between gap-4">
+                <div class="w-11 h-11 bg-surface border border-border-subtle rounded-DEFAULT flex items-center justify-center text-primary">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">palette</span>
+                </div>
+                <span class="font-mono text-mono-xs text-on-surface-muted bg-surface border border-border-subtle px-3 py-1 rounded-full" data-design-text-token="mono-xs">TIMELINE: 1–2 WEEKS</span>
+              </div>
+              <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Design &amp; Branding</h3>
+              <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+                Editorial UI/UX systems, typography pairing, and cohesive visual identities tailored for digital-first startups.
+              </p>
+            </div>
+            <a href="#contact" data-service-pick="Design &amp; Branding" class="service-discuss inline-flex items-center gap-2 font-label text-label-lg text-primary hover:underline w-fit" data-design-text-token="label-lg">
+              <span>Discuss this project</span>
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_forward</span>
+            </a>
+          </article>
+
+          <!-- Service 4 (7 cols) -->
+          <article class="md:col-span-7 bg-surface-card border border-border-subtle hover:border-primary rounded-DEFAULT p-7 flex flex-col justify-between gap-6 transition-colors duration-state-change">
+            <div class="flex flex-col gap-4">
+              <div class="flex items-center justify-between gap-4">
+                <div class="w-11 h-11 bg-surface border border-border-subtle rounded-DEFAULT flex items-center justify-center text-primary">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">bolt</span>
+                </div>
+                <span class="font-mono text-mono-xs text-on-surface-muted bg-surface border border-border-subtle px-3 py-1 rounded-full" data-design-text-token="mono-xs">TIMELINE: 1 WEEK / ONGOING</span>
+              </div>
+              <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Automation &amp; Support</h3>
+              <p class="font-body text-body-md text-on-surface-muted max-w-prose" data-design-text-token="body-md">
+                WhatsApp lead workflows, form integrations, performance audits, and dependable post-launch maintenance so your site stays fast.
+              </p>
+            </div>
+            <a href="#contact" data-service-pick="Automation &amp; Support" class="service-discuss inline-flex items-center gap-2 font-label text-label-lg text-primary hover:underline w-fit" data-design-text-token="label-lg">
+              <span>Discuss this project</span>
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_forward</span>
+            </a>
+          </article>
+        </div>
+
+        <!-- Budget Range Pills -->
+        <div class="mt-10 bg-surface-card border border-border-subtle rounded-DEFAULT p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="flex flex-col gap-1">
+            <span class="font-mono text-mono-xs text-primary" data-design-text-token="mono-xs">TYPICAL INVESTMENT RANGES</span>
+            <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Final quote depends on scope.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3" role="group" aria-label="Budget ranges">
+            <button type="button" data-budget-pick="Under ₹15,000" class="budget-pill font-mono text-mono-xs bg-surface text-on-surface border border-border-subtle hover:border-primary hover:text-primary px-4 py-2 rounded-full transition-colors duration-state-change" data-design-text-token="mono-xs">Under ₹15,000</button>
+            <button type="button" data-budget-pick="₹15,000–₹35,000" class="budget-pill font-mono text-mono-xs bg-surface text-on-surface border border-border-subtle hover:border-primary hover:text-primary px-4 py-2 rounded-full transition-colors duration-state-change" data-design-text-token="mono-xs">₹15,000–₹35,000</button>
+            <button type="button" data-budget-pick="₹35,000–₹75,000" class="budget-pill font-mono text-mono-xs bg-surface text-on-surface border border-border-subtle hover:border-primary hover:text-primary px-4 py-2 rounded-full transition-colors duration-state-change" data-design-text-token="mono-xs">₹35,000–₹75,000</button>
+            <button type="button" data-budget-pick="Over ₹75,000" class="budget-pill font-mono text-mono-xs bg-surface text-on-surface border border-border-subtle hover:border-primary hover:text-primary px-4 py-2 rounded-full transition-colors duration-state-change" data-design-text-token="mono-xs">Over ₹75,000</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROCESS SECTION -->
+      <section id="process" class="max-w-[1280px] mx-auto px-5 md:px-8 py-16 md:py-24 border-t border-border-subtle">
+        <div class="mb-12">
+          <span class="font-mono text-mono-xs text-primary block mb-3" data-design-text-token="mono-xs">HOW WE WORK // 4 STEPS</span>
+          <h2 class="font-headline text-display-lg-mobile md:text-display-lg uppercase text-on-surface" data-design-text-token="display-lg">PROCESS</h2>
+        </div>
+
+        <ol class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+          <li class="bg-surface-card border border-border-subtle rounded-DEFAULT p-6 flex flex-col justify-between gap-5">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">01</span>
+              <span class="h-px flex-1 bg-border-subtle ml-4" aria-hidden="true"></span>
+            </div>
+            <div class="flex flex-col gap-2">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Discovery Call</h3>
+              <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+                A 20-minute call in IST to understand your goals, audience, and launch target.
+              </p>
+            </div>
+          </li>
+
+          <li class="bg-surface-card border border-border-subtle rounded-DEFAULT p-6 flex flex-col justify-between gap-5">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">02</span>
+              <span class="h-px flex-1 bg-border-subtle ml-4" aria-hidden="true"></span>
+            </div>
+            <div class="flex flex-col gap-2">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Proposal &amp; Scope</h3>
+              <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+                Clear deliverables, fixed milestone pricing, and a realistic week-by-week schedule.
+              </p>
+            </div>
+          </li>
+
+          <li class="bg-surface-card border border-border-subtle rounded-DEFAULT p-6 flex flex-col justify-between gap-5">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">03</span>
+              <span class="h-px flex-1 bg-border-subtle ml-4" aria-hidden="true"></span>
+            </div>
+            <div class="flex flex-col gap-2">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Build with Regular Updates</h3>
+              <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+                Live staging previews every few days so you can review progress and give feedback early.
+              </p>
+            </div>
+          </li>
+
+          <li class="bg-surface-card border border-border-subtle rounded-DEFAULT p-6 flex flex-col justify-between gap-5">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">04</span>
+              <span class="material-symbols-outlined text-primary text-label-lg" aria-hidden="true">check_circle</span>
+            </div>
+            <div class="flex flex-col gap-2">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Launch &amp; Support</h3>
+              <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+                Domain setup, speed optimization, code handoff, and post-launch support.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- ABOUT SECTION -->
+      <section id="about" class="max-w-[1280px] mx-auto px-5 md:px-8 py-16 md:py-24 border-t border-border-subtle">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <!-- Left: Profile Photo in Arched / Offset Frame -->
+          <div class="lg:col-span-5 flex justify-center lg:justify-start">
+            <div class="relative w-full max-w-sm">
+              <div class="absolute inset-0 translate-x-3 translate-y-3 border border-primary rounded-t-full rounded-b-DEFAULT pointer-events-none" aria-hidden="true"></div>
+              <div class="relative bg-surface-card border border-border-subtle rounded-t-full rounded-b-DEFAULT overflow-hidden p-2">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDmoLrbfTl6i1qtfOxVUFpSWFEIjfyyXsj_nCyGQ8Jid_mzuNvYhn2wu2t1HDtWNsR9jwspqHYSCwpILpRslJvDxkDKsARCMboz7PRvjyheNe-_CMJW5nyx9M4WcaP8_cTnkldIEmZBq6R3dIaXCWFZaPvicfvaAh4bqyFBQitguNbDEl0Su2TSYtjvxnUbGSLK6X_0lExuOE2IUpxThmkkfKdZOswakmkUtNP_Y6X5YRwvyGBlUh64w0uV" alt="Harsha Kondapalli, founder of Nexora Labs" class="w-full aspect-[3/4] object-cover object-center rounded-t-full rounded-b-sm" data-stitch-original-src="122d1b469f2b524c===../../uploads/whatsapp-image-2026-12-22-at-1-57-03-pm-58ea2d.jpg">
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Bio, College, Tech Strip, 3 Stat Blocks -->
+          <div class="lg:col-span-7 flex flex-col gap-7">
+            <div>
+              <span class="font-mono text-mono-xs text-primary block mb-3" data-design-text-token="mono-xs">FOUNDER // NEXORA LABS</span>
+              <h2 class="font-headline text-display-lg-mobile md:text-display-lg uppercase text-on-surface text-balance" data-design-text-token="display-lg">A LITTLE ABOUT ME.</h2>
+            </div>
+
+            <div class="flex flex-col gap-4">
+              <p class="font-body text-body-lg text-on-surface text-pretty" data-design-text-token="body-lg">
+                I&#39;m Harsha Kondapalli, a freelance web developer building under <span class="text-primary font-semibold">Nexora Labs</span> — where the philosophy is simple: <span class="font-mono text-mono-sm text-on-surface">Your Stack, Our Code</span>.
+              </p>
+              <p class="font-body text-body-md text-on-surface-muted max-w-prose text-pretty" data-design-text-token="body-md">
+                Currently an ECE student at Bharat Institute of Engineering and Technology, graduating 2028. I combine engineering discipline with sharp editorial design to ship websites and web apps that help founders and local businesses grow online.
+              </p>
+            </div>
+
+            <!-- Tech Skills Tag Strip -->
+            <div class="flex flex-wrap gap-2" aria-label="Technical skills">
+              <span class="font-mono text-mono-xs text-on-surface bg-surface-card border border-border-subtle px-3.5 py-1.5 rounded-full" data-design-text-token="mono-xs">Next.js</span>
+              <span class="font-mono text-mono-xs text-on-surface bg-surface-card border border-border-subtle px-3.5 py-1.5 rounded-full" data-design-text-token="mono-xs">React</span>
+              <span class="font-mono text-mono-xs text-on-surface bg-surface-card border border-border-subtle px-3.5 py-1.5 rounded-full" data-design-text-token="mono-xs">TypeScript</span>
+              <span class="font-mono text-mono-xs text-on-surface bg-surface-card border border-border-subtle px-3.5 py-1.5 rounded-full" data-design-text-token="mono-xs">Tailwind CSS</span>
+              <span class="font-mono text-mono-xs text-on-surface bg-surface-card border border-border-subtle px-3.5 py-1.5 rounded-full" data-design-text-token="mono-xs">Node.js</span>
+              <span class="font-mono text-mono-xs text-on-surface bg-surface-card border border-border-subtle px-3.5 py-1.5 rounded-full" data-design-text-token="mono-xs">PostgreSQL</span>
+              <span class="font-mono text-mono-xs text-on-surface bg-surface-card border border-border-subtle px-3.5 py-1.5 rounded-full" data-design-text-token="mono-xs">Figma</span>
+              <span class="font-mono text-mono-xs text-on-surface bg-surface-card border border-border-subtle px-3.5 py-1.5 rounded-full" data-design-text-token="mono-xs">Vercel</span>
+            </div>
+
+            <!-- Stat Blocks -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+              <div class="bg-surface-card border border-border-subtle rounded-DEFAULT p-5 flex flex-col gap-1">
+                <span class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">&lt; 2 hrs</span>
+                <span class="font-mono text-mono-xs text-on-surface-muted" data-design-text-token="mono-xs">RESPONSE TIME</span>
+              </div>
+              <div class="bg-surface-card border border-border-subtle rounded-DEFAULT p-5 flex flex-col gap-1">
+                <span class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">2–4 wks</span>
+                <span class="font-mono text-mono-xs text-on-surface-muted" data-design-text-token="mono-xs">DELIVERY TIME</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ SECTION -->
+      <section id="faq" class="max-w-[1280px] mx-auto px-5 md:px-8 py-16 md:py-24 border-t border-border-subtle">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+          <div class="lg:col-span-4">
+            <span class="font-mono text-mono-xs text-primary block mb-3" data-design-text-token="mono-xs">QUESTIONS // CLARITY FIRST</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg uppercase text-on-surface mb-4" data-design-text-token="headline-lg">FREQUENTLY ASKED</h2>
+            <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">
+              Straight answers on pricing, revisions, timelines, payments, and code ownership before we hop on a call.
+            </p>
+          </div>
+
+          <div class="lg:col-span-8">
+            <!-- COMPONENT: accordion-group -->
+            <div data-component-id="accordion-group" data-component-type="accordion" data-component-variant="group" class="flex flex-col gap-3">
+              <details name="faq-group" open class="group bg-surface-card border border-border-subtle rounded-DEFAULT open:border-primary transition-colors duration-state-change">
+                <summary class="flex items-center justify-between gap-4 p-6 cursor-pointer list-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-DEFAULT">
+                  <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">How does pricing work?</span>
+                  <span class="material-symbols-outlined text-primary transition-transform duration-state-change group-open:rotate-45" aria-hidden="true">add</span>
+                </summary>
+                <div class="px-6 pb-6 pt-0 border-t border-border-subtle">
+                  <p class="font-body text-body-md text-on-surface-muted pt-4" data-design-text-token="body-md">
+                    Every project is quoted as a fixed-price scope after our free discovery call. Most landing pages and business websites fall between ₹15,000 and ₹35,000, while full-stack web apps range from ₹35,000 to ₹75,000+ depending on features.
+                  </p>
+                </div>
+              </details>
+
+              <details name="faq-group" class="group bg-surface-card border border-border-subtle rounded-DEFAULT open:border-primary transition-colors duration-state-change">
+                <summary class="flex items-center justify-between gap-4 p-6 cursor-pointer list-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-DEFAULT">
+                  <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">How many revisions are included?</span>
+                  <span class="material-symbols-outlined text-primary transition-transform duration-state-change group-open:rotate-45" aria-hidden="true">add</span>
+                </summary>
+                <div class="px-6 pb-6 pt-0 border-t border-border-subtle">
+                  <p class="font-body text-body-md text-on-surface-muted pt-4" data-design-text-token="body-md">
+                    Two dedicated revision rounds are included at both the design/layout stage and the staging build stage. Because I share live preview links throughout the build, we catch adjustments early.
+                  </p>
+                </div>
+              </details>
+
+              <details name="faq-group" class="group bg-surface-card border border-border-subtle rounded-DEFAULT open:border-primary transition-colors duration-state-change">
+                <summary class="flex items-center justify-between gap-4 p-6 cursor-pointer list-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-DEFAULT">
+                  <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">What are typical project timelines?</span>
+                  <span class="material-symbols-outlined text-primary transition-transform duration-state-change group-open:rotate-45" aria-hidden="true">add</span>
+                </summary>
+                <div class="px-6 pb-6 pt-0 border-t border-border-subtle">
+                  <p class="font-body text-body-md text-on-surface-muted pt-4" data-design-text-token="body-md">
+                    Marketing websites typically ship in 1–3 weeks. Custom web applications with dashboards, booking flows, or backend integrations take 3–6 weeks from kickoff.
+                  </p>
+                </div>
+              </details>
+
+              <details name="faq-group" class="group bg-surface-card border border-border-subtle rounded-DEFAULT open:border-primary transition-colors duration-state-change">
+                <summary class="flex items-center justify-between gap-4 p-6 cursor-pointer list-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-DEFAULT">
+                  <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">What are your payment terms?</span>
+                  <span class="material-symbols-outlined text-primary transition-transform duration-state-change group-open:rotate-45" aria-hidden="true">add</span>
+                </summary>
+                <div class="px-6 pb-6 pt-0 border-t border-border-subtle">
+                  <p class="font-body text-body-md text-on-surface-muted pt-4" data-design-text-token="body-md">
+                    Standard milestone split is 40% upfront to lock your slot, 30% on staging review, and 30% upon launch and final handoff. Payments accepted via UPI, bank transfer, or international wire.
+                  </p>
+                </div>
+              </details>
+
+              <details name="faq-group" class="group bg-surface-card border border-border-subtle rounded-DEFAULT open:border-primary transition-colors duration-state-change">
+                <summary class="flex items-center justify-between gap-4 p-6 cursor-pointer list-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-DEFAULT">
+                  <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Who owns the code once the project launches?</span>
+                  <span class="material-symbols-outlined text-primary transition-transform duration-state-change group-open:rotate-45" aria-hidden="true">add</span>
+                </summary>
+                <div class="px-6 pb-6 pt-0 border-t border-border-subtle">
+                  <p class="font-body text-body-md text-on-surface-muted pt-4" data-design-text-token="body-md">
+                    You do. Upon final payment, 100% of the GitHub repository, source code, design assets, and deployment configuration belong to you with zero vendor lock-in.
+                  </p>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT SECTION -->
+      <section id="contact" class="max-w-[1280px] mx-auto px-5 md:px-8 py-16 md:py-24 border-t border-border-subtle">
+        <div class="mb-12">
+          <span class="font-mono text-mono-xs text-primary block mb-3" data-design-text-token="mono-xs">START A PROJECT // BOOK OR ENQUIRE</span>
+          <h2 class="font-headline text-display-lg-mobile md:text-display-lg uppercase text-on-surface text-balance" data-design-text-token="display-lg">
+            HAVE AN IDEA? <span class="text-primary">LET&#39;S BUILD IT.</span>
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          <!-- Left: Book a Free Discovery Call Card -->
+          <div class="lg:col-span-5 bg-surface-card border border-border-subtle rounded-DEFAULT p-6 md:p-8 flex flex-col justify-between gap-6">
+            <div class="flex flex-col gap-4">
+              <div class="flex items-center justify-between gap-4">
+                <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Book a Free Discovery Call</h3>
+                <span class="font-mono text-mono-xs bg-surface border border-border-subtle text-primary px-3 py-1 rounded-full" data-design-text-token="mono-xs">IST (UTC+5:30)</span>
+              </div>
+              <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+                20-minute video call to map out your requirements, timeline, and budget.
+              </p>
+
+              <!-- Interactive Calendar Placeholder -->
+              <div class="bg-surface border border-border-subtle rounded-DEFAULT p-4 flex flex-col gap-4 mt-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">December 2026</span>
+                  <span class="font-mono text-mono-xs text-on-surface-muted" data-design-text-token="mono-xs">20 MIN · GOOGLE MEET</span>
+                </div>
+                <div class="grid grid-cols-7 gap-1.5 text-center font-mono text-mono-xs text-on-surface-muted">
+                  <span>MO</span><span>TU</span><span>WE</span><span>TH</span><span>FR</span><span>SA</span><span>SU</span>
+                </div>
+                <div class="grid grid-cols-7 gap-1.5 text-center font-mono text-mono-sm tabular-nums">
+                  <span class="py-2 text-on-surface-muted">21</span>
+                  <button type="button" class="cal-day py-2 rounded-sm bg-primary text-on-primary font-semibold">22</button>
+                  <button type="button" class="cal-day py-2 rounded-sm bg-surface-card border border-border-subtle text-on-surface hover:border-primary">23</button>
+                  <button type="button" class="cal-day py-2 rounded-sm bg-surface-card border border-border-subtle text-on-surface hover:border-primary">24</button>
+                  <button type="button" class="cal-day py-2 rounded-sm bg-surface-card border border-border-subtle text-on-surface hover:border-primary">25</button>
+                  <button type="button" class="cal-day py-2 rounded-sm bg-surface-card border border-border-subtle text-on-surface hover:border-primary">26</button>
+                  <span class="py-2 text-on-surface-muted">27</span>
+                </div>
+
+                <div class="pt-3 border-t border-border-subtle flex flex-col gap-2">
+                  <span class="font-mono text-mono-xs text-on-surface-muted" data-design-text-token="mono-xs">AVAILABLE SLOTS (IST)</span>
+                  <div class="grid grid-cols-3 gap-2">
+                    <button type="button" class="slot-btn py-2 px-2 rounded-sm bg-surface-card border border-primary text-primary font-mono text-mono-xs">10:30 AM IST</button>
+                    <button type="button" class="slot-btn py-2 px-2 rounded-sm bg-surface-card border border-border-subtle text-on-surface hover:border-primary font-mono text-mono-xs">04:00 PM IST</button>
+                    <button type="button" class="slot-btn py-2 px-2 rounded-sm bg-surface-card border border-border-subtle text-on-surface hover:border-primary font-mono text-mono-xs">07:30 PM IST</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-2 flex items-center justify-between gap-4">
+              <span id="selected-slot-label" class="font-mono text-mono-xs text-on-surface-muted" data-design-text-token="mono-xs">Selected: Dec 22 · 10:30 AM IST</span>
+              <a href="#enquiry-form" class="font-label text-label-lg text-primary hover:underline" data-design-text-token="label-lg">Confirm Slot →</a>
+            </div>
+          </div>
+
+          <!-- Right: Send a Project Enquiry Form -->
+          <div class="lg:col-span-7 bg-surface-card border border-border-subtle rounded-DEFAULT p-6 md:p-8">
+            <h3 class="font-headline text-headline-md text-on-surface mb-6" data-design-text-token="headline-md">Send a Project Enquiry</h3>
+            <form id="enquiry-form" class="flex flex-col gap-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <!-- COMPONENT: input-field-text -->
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-2">
+                  <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Full Name</span>
+                  <input type="text" required placeholder="Aarav Mehta" class="w-full bg-surface border border-border-subtle rounded-DEFAULT px-4 py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change">
+                </label>
+
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-2">
+                  <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Email</span>
+                  <input type="email" required placeholder="aarav@startup.in" class="w-full bg-surface border border-border-subtle rounded-DEFAULT px-4 py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change">
+                </label>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-2">
+                  <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">WhatsApp / Phone <span class="text-on-surface-muted">(optional)</span></span>
+                  <input type="tel" placeholder="+91 98765 43210" class="w-full bg-surface border border-border-subtle rounded-DEFAULT px-4 py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change">
+                </label>
+
+                <label class="flex flex-col gap-2">
+                  <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Service</span>
+                  <select id="service-select" class="w-full bg-surface border border-border-subtle rounded-DEFAULT px-4 py-3 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change">
+                    <option value="Website Development">Website Development</option>
+                    <option value="Web Applications">Web Applications</option>
+                    <option value="Design &amp; Branding">Design &amp; Branding</option>
+                    <option value="Automation &amp; Support">Automation &amp; Support</option>
+                  </select>
+                </label>
+
+                <label class="flex flex-col gap-2">
+                  <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Budget</span>
+                  <select id="budget-select" class="w-full bg-surface border border-border-subtle rounded-DEFAULT px-4 py-3 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change">
+                    <option value="Under ₹15,000">Under ₹15,000</option>
+                    <option value="₹15,000–₹35,000" selected>₹15,000–₹35,000</option>
+                    <option value="₹35,000–₹75,000">₹35,000–₹75,000</option>
+                    <option value="Over ₹75,000">Over ₹75,000</option>
+                  </select>
+                </label>
+              </div>
+
+              <label class="flex flex-col gap-2">
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Project Description</span>
+                <textarea rows="4" required placeholder="Tell me what you&#39;re building, key features, and your ideal launch date..." class="w-full bg-surface border border-border-subtle rounded-DEFAULT px-4 py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change"></textarea>
+              </label>
+
+              <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+                <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 bg-primary text-on-primary hover:bg-primary-hover px-6 py-3.5 rounded-DEFAULT font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span data-design-text-token="label-lg">Start a Conversation</span>
+                </button>
+                <span id="form-status" class="font-mono text-mono-xs text-primary hidden" role="status">Enquiry received — I will reply within 2 hours (IST).</span>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Direct Contact Rows -->
+        <div class="mt-8 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-4 gap-4">
+          <a href="mailto:harshakondapalli07@gmail.com" class="col-span-2 bg-surface-card border border-border-subtle hover:border-primary rounded-DEFAULT p-4 flex flex-col gap-1 transition-colors duration-state-change">
+            <span class="font-mono text-mono-xs text-on-surface-muted" data-design-text-token="mono-xs">EMAIL</span>
+            <span class="font-label text-label-lg text-on-surface truncate" data-design-text-token="label-lg">harshakondapalli07@gmail.com</span>
+          </a>
+          <a href="tel:+919030644572" class="bg-surface-card border border-border-subtle hover:border-primary rounded-DEFAULT p-4 flex flex-col gap-1 transition-colors duration-state-change">
+            <span class="font-mono text-mono-xs text-on-surface-muted" data-design-text-token="mono-xs">PHONE</span>
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">+91 90306 44572</span>
+          </a>
+          <a href="https://wa.me/919030644572" target="_blank" rel="noopener noreferrer" class="bg-surface-card border border-border-subtle hover:border-primary rounded-DEFAULT p-4 flex flex-col gap-1 transition-colors duration-state-change">
+            <span class="font-mono text-mono-xs text-on-surface-muted" data-design-text-token="mono-xs">WHATSAPP</span>
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Chat directly ↗</span>
+          </a>
+          <a href="https://www.instagram.com/nexora_labs17?gwpx=dW55MzY5OWEwY3Vs" target="_blank" rel="noopener noreferrer" class="bg-surface-card border border-border-subtle hover:border-primary rounded-DEFAULT p-4 flex flex-col gap-1 transition-colors duration-state-change">
+            <span class="font-mono text-mono-xs text-on-surface-muted" data-design-text-token="mono-xs">INSTAGRAM · STUDIO</span>
+            <span class="font-label text-label-lg text-on-surface truncate" data-design-text-token="label-lg">@nexora_labs17 ↗</span>
+          </a>
+          <a href="https://www.instagram.com/harsha_kondapalli_07?bqrl=MTRrdGY5eDBiaDV2YQ==" target="_blank" rel="noopener noreferrer" class="bg-surface-card border border-border-subtle hover:border-primary rounded-DEFAULT p-4 flex flex-col gap-1 transition-colors duration-state-change">
+            <span class="font-mono text-mono-xs text-on-surface-muted" data-design-text-token="mono-xs">INSTAGRAM · PERSONAL</span>
+            <span class="font-label text-label-lg text-on-surface truncate" data-design-text-token="label-lg">@harsha_kondapalli_07 ↗</span>
+          </a>
+          <a href="https://github.com/harshakondapalli07?tab=repositories" target="_blank" rel="noopener noreferrer" class="bg-surface-card border border-border-subtle hover:border-primary rounded-DEFAULT p-4 flex flex-col gap-1 transition-colors duration-state-change">
+            <span class="font-mono text-mono-xs text-on-surface-muted" data-design-text-token="mono-xs">GITHUB</span>
+            <span class="font-label text-label-lg text-on-surface truncate" data-design-text-token="label-lg">harshakondapalli07 ↗</span>
+          </a>
+          <a href="https://www.linkedin.com/in/harsha-kondapalli-a34a66351/" target="_blank" rel="noopener noreferrer" class="bg-surface-card border border-border-subtle hover:border-primary rounded-DEFAULT p-4 flex flex-col gap-1 transition-colors duration-state-change">
+            <span class="font-mono text-mono-xs text-on-surface-muted" data-design-text-token="mono-xs">LINKEDIN</span>
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Harsha Kondapalli ↗</span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-border-subtle bg-surface">
+      <div class="max-w-[1280px] mx-auto px-5 md:px-8 py-10 flex flex-col gap-8">
+        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 bg-surface-card border border-border-subtle rounded-DEFAULT flex items-center justify-center">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 19V5L13 15V5" stroke="#F4F6FA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M16 5V19H21" stroke="#FFB800" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+            <div>
+              <span class="font-headline text-title-md text-on-surface block leading-none" data-design-text-token="title-md">Nexora Labs</span>
+              <span class="font-mono text-mono-xs text-on-surface-muted block mt-1" data-design-text-token="mono-xs">Your Stack, Our Code</span>
+            </div>
+          </div>
+
+          <nav aria-label="Footer navigation" class="flex flex-wrap items-center gap-6">
+            <a href="#work" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface" data-design-text-token="label-lg">Work</a>
+            <a href="#services" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface" data-design-text-token="label-lg">Services</a>
+            <a href="#process" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface" data-design-text-token="label-lg">Process</a>
+            <a href="#about" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface" data-design-text-token="label-lg">About</a>
+            <a href="#contact" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface" data-design-text-token="label-lg">Contact</a>
+          </nav>
+
+          <div class="flex items-center gap-2">
+            <a href="https://github.com/harshakondapalli07?tab=repositories" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="w-9 h-9 bg-surface-card border border-border-subtle hover:border-primary hover:text-primary rounded-DEFAULT flex items-center justify-center text-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">code</span>
+            </a>
+            <a href="https://www.linkedin.com/in/harsha-kondapalli-a34a66351/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-9 h-9 bg-surface-card border border-border-subtle hover:border-primary hover:text-primary rounded-DEFAULT flex items-center justify-center text-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">work</span>
+            </a>
+            <a href="https://www.instagram.com/nexora_labs17?gwpx=dW55MzY5OWEwY3Vs" target="_blank" rel="noopener noreferrer" aria-label="Nexora Labs Instagram" class="w-9 h-9 bg-surface-card border border-border-subtle hover:border-primary hover:text-primary rounded-DEFAULT flex items-center justify-center text-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">photo_camera</span>
+            </a>
+            <a href="https://www.instagram.com/harsha_kondapalli_07?bqrl=MTRrdGY5eDBiaDV2YQ==" target="_blank" rel="noopener noreferrer" aria-label="Harsha Kondapalli Instagram" class="w-9 h-9 bg-surface-card border border-border-subtle hover:border-primary hover:text-primary rounded-DEFAULT flex items-center justify-center text-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">person</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="pt-6 border-t border-border-subtle flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <p class="font-mono text-mono-xs text-on-surface-muted" data-design-text-token="mono-xs">
+            © 2026 Harsha Kondapalli · Nexora Labs
+          </p>
+          <a href="#top" class="inline-flex items-center gap-1.5 font-mono text-mono-xs text-on-surface hover:text-primary transition-colors duration-state-change" data-design-text-token="mono-xs">
+            <span>Back to top</span>
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_upward</span>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const budgetSelect = document.getElementById('budget-select');
+      const serviceSelect = document.getElementById('service-select');
+      const budgetPills = document.querySelectorAll('.budget-pill');
+      const serviceLinks = document.querySelectorAll('.service-discuss');
+      const calDays = document.querySelectorAll('.cal-day');
+      const slotBtns = document.querySelectorAll('.slot-btn');
+      const slotLabel = document.getElementById('selected-slot-label');
+      const form = document.getElementById('enquiry-form');
+      const formStatus = document.getElementById('form-status');
+
+      let chosenDay = '22';
+      let chosenSlot = '10:30 AM IST';
+
+      budgetPills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          budgetPills.forEach(function (p) {
+            p.classList.remove('border-primary', 'text-primary');
+            p.classList.add('border-border-subtle', 'text-on-surface');
+          });
+          pill.classList.remove('border-border-subtle', 'text-on-surface');
+          pill.classList.add('border-primary', 'text-primary');
+          if (budgetSelect) budgetSelect.value = pill.getAttribute('data-budget-pick');
+        });
+      });
+
+      serviceLinks.forEach(function (link) {
+        link.addEventListener('click', function () {
+          if (serviceSelect) serviceSelect.value = link.getAttribute('data-service-pick');
+        });
+      });
+
+      calDays.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          calDays.forEach(function (d) {
+            d.classList.remove('bg-primary', 'text-on-primary', 'font-semibold');
+            d.classList.add('bg-surface-card', 'border', 'border-border-subtle', 'text-on-surface');
+          });
+          btn.classList.remove('bg-surface-card', 'border', 'border-border-subtle', 'text-on-surface');
+          btn.classList.add('bg-primary', 'text-on-primary', 'font-semibold');
+          chosenDay = btn.textContent.trim();
+          if (slotLabel) slotLabel.textContent = 'Selected: Dec ' + chosenDay + ' · ' + chosenSlot;
+        });
+      });
+
+      slotBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          slotBtns.forEach(function (s) {
+            s.classList.remove('border-primary', 'text-primary');
+            s.classList.add('border-border-subtle', 'text-on-surface');
+          });
+          btn.classList.remove('border-border-subtle', 'text-on-surface');
+          btn.classList.add('border-primary', 'text-primary');
+          chosenSlot = btn.textContent.trim();
+          if (slotLabel) slotLabel.textContent = 'Selected: Dec ' + chosenDay + ' · ' + chosenSlot;
+        });
+      });
+
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (formStatus) formStatus.classList.remove('hidden');
+          form.reset();
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

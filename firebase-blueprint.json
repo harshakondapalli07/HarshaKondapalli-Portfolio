@@ -1,0 +1,172 @@
+{
+  "entities": {
+    "BookedSlot": {
+      "title": "BookedSlot",
+      "description": "Publicly readable non-PII discovery call slot lock that prevents double-booking.",
+      "type": "object",
+      "properties": {
+        "dateIso": {
+          "type": "string",
+          "description": "ISO calendar date (YYYY-MM-DD).",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "timeSlot": {
+          "type": "string",
+          "description": "Scheduled discovery call time slot in IST.",
+          "enum": ["10:30 AM IST", "04:00 PM IST", "07:30 PM IST"]
+        },
+        "status": {
+          "type": "string",
+          "description": "Reservation status.",
+          "enum": ["booked", "blocked"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the slot was locked."
+        }
+      },
+      "required": ["dateIso", "timeSlot", "status", "createdAt"]
+    },
+    "Enquiry": {
+      "title": "Enquiry",
+      "description": "Private project enquiry containing client contact details (PII).",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Client full name.",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Client email address.",
+          "minLength": 5,
+          "maxLength": 150,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+        },
+        "phone": {
+          "type": "string",
+          "description": "Optional WhatsApp or phone number.",
+          "minLength": 0,
+          "maxLength": 25
+        },
+        "serviceType": {
+          "type": "string",
+          "description": "Requested service category.",
+          "enum": [
+            "Website Development",
+            "Web Applications",
+            "Design & Branding",
+            "Automation & Support"
+          ]
+        },
+        "budget": {
+          "type": "string",
+          "description": "Estimated budget range in INR.",
+          "enum": [
+            "Under ₹15,000",
+            "₹15,000–₹35,000",
+            "₹35,000–₹75,000",
+            "Over ₹75,000"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "description": "Project brief and ideal launch timeline.",
+          "minLength": 10,
+          "maxLength": 2000
+        },
+        "callDateIso": {
+          "type": "string",
+          "description": "Optional requested discovery call ISO date (YYYY-MM-DD).",
+          "minLength": 0,
+          "maxLength": 10
+        },
+        "callSlot": {
+          "type": "string",
+          "description": "Optional human-readable discovery call slot label.",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "callSlotId": {
+          "type": "string",
+          "description": "Optional reference ID to a document in /bookedSlots/{slotId}.",
+          "minLength": 0,
+          "maxLength": 32
+        },
+        "status": {
+          "type": "string",
+          "description": "Workflow status managed by the studio owner.",
+          "enum": ["new", "contacted", "scheduled", "archived"]
+        },
+        "notes": {
+          "type": "string",
+          "description": "Private studio notes added by the admin.",
+          "minLength": 0,
+          "maxLength": 1500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the enquiry was submitted."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the enquiry was last updated."
+        }
+      },
+      "required": [
+        "name",
+        "email",
+        "phone",
+        "serviceType",
+        "budget",
+        "description",
+        "callDateIso",
+        "callSlot",
+        "callSlotId",
+        "status",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Read-only admin membership marker keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 150
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        }
+      },
+      "required": ["email", "role"]
+    }
+  },
+  "firestore": {
+    "/bookedSlots/{slotId}": {
+      "schema": { "$ref": "BookedSlot" },
+      "description": "Non-PII discovery call slot locks readable by all visitors and creatable on booking; updatable/deletable only by admin."
+    },
+    "/enquiries/{enquiryId}": {
+      "schema": { "$ref": "Enquiry" },
+      "description": "Private project enquiries containing client PII. Public create only with strict validation and atomic slot verification; read/update/delete strictly restricted to admin."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "AdminRecord" },
+      "description": "Server/console-managed admin allowlist. Client writes are forbidden."
+    }
+  }
+}

@@ -1,0 +1,270 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ---- Shared hardened helpers ----
+    function isValidId(id) {
+      return id is string &&
+        id.size() >= 1 &&
+        id.size() <= 128 &&
+        id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedEmail(email) {
+      return isSignedIn() &&
+        request.auth.token.email_verified == true &&
+        request.auth.token.email == email;
+    }
+
+    function isAdmin() {
+      return isVerifiedEmail('harshakondapalli07@gmail.com') ||
+        (isSignedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+    }
+
+    function isValidEmail(val) {
+      return val is string &&
+        val.size() >= 5 &&
+        val.size() <= 150 &&
+        val.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$');
+    }
+
+    function isValidDateIso(val) {
+      return val is string &&
+        val.size() == 10 &&
+        val.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$');
+    }
+
+    function isValidTimeSlot(val) {
+      return val is string &&
+        val in ['10:30 AM IST', '04:00 PM IST', '07:30 PM IST'];
+    }
+
+    function timeSlotSuffix(timeSlot) {
+      return timeSlot == '10:30 AM IST'
+        ? '1030'
+        : (timeSlot == '04:00 PM IST' ? '1600' : '1930');
+    }
+
+    function expectedSlotId(dateIso, timeSlot) {
+      return dateIso + '_' + timeSlotSuffix(timeSlot);
+    }
+
+    function isValidService(val) {
+      return val is string &&
+        val in [
+          'Website Development',
+          'Web Applications',
+          'Design & Branding',
+          'Automation & Support'
+        ];
+    }
+
+    function isValidBudget(val) {
+      return val is string &&
+        val in [
+          'Under \u20B915,000',
+          '\u20B915,000\u2013\u20B935,000',
+          '\u20B935,000\u2013\u20B975,000',
+          'Over \u20B975,000'
+        ];
+    }
+
+    function isValidEnquiryStatus(val) {
+      return val is string &&
+        val in ['new', 'contacted', 'scheduled', 'archived'];
+    }
+
+    // ---- Validation blueprints ----
+    function isValidBookedSlot(data, slotId) {
+      return data.keys().hasAll(['dateIso', 'timeSlot', 'status', 'createdAt']) &&
+        data.keys().hasOnly(['dateIso', 'timeSlot', 'status', 'createdAt']) &&
+        isValidDateIso(data.dateIso) &&
+        isValidTimeSlot(data.timeSlot) &&
+        slotId == expectedSlotId(data.dateIso, data.timeSlot) &&
+        data.status is string &&
+        data.status in ['booked', 'blocked'] &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidEnquiryCreate(data) {
+      return data.keys().hasAll([
+          'name',
+          'email',
+          'phone',
+          'serviceType',
+          'budget',
+          'description',
+          'callDateIso',
+          'callSlot',
+          'callSlotId',
+          'status',
+          'notes',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'name',
+          'email',
+          'phone',
+          'serviceType',
+          'budget',
+          'description',
+          'callDateIso',
+          'callSlot',
+          'callSlotId',
+          'status',
+          'notes',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.name is string && data.name.size() >= 2 && data.name.size() <= 100 &&
+        isValidEmail(data.email) &&
+        data.phone is string && data.phone.size() <= 25 &&
+        isValidService(data.serviceType) &&
+        isValidBudget(data.budget) &&
+        data.description is string && data.description.size() >= 10 && data.description.size() <= 2000 &&
+        data.callDateIso is string && data.callDateIso.size() <= 10 &&
+        data.callSlot is string && data.callSlot.size() <= 40 &&
+        data.callSlotId is string && data.callSlotId.size() <= 32 &&
+        (
+          (data.callSlotId == '' && data.callDateIso == '' && data.callSlot == '') ||
+          (
+            isValidDateIso(data.callDateIso) &&
+            isValidTimeSlot(data.callSlot) &&
+            data.callSlotId == expectedSlotId(data.callDateIso, data.callSlot)
+          )
+        ) &&
+        data.status == 'new' &&
+        data.notes == '' &&
+        data.createdAt is timestamp &&
+        data.createdAt == request.time &&
+        data.updatedAt is timestamp &&
+        data.updatedAt == request.time;
+    }
+
+    function isValidEnquiryUpdate(data) {
+      return data.keys().hasAll([
+          'name',
+          'email',
+          'phone',
+          'serviceType',
+          'budget',
+          'description',
+          'callDateIso',
+          'callSlot',
+          'callSlotId',
+          'status',
+          'notes',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'name',
+          'email',
+          'phone',
+          'serviceType',
+          'budget',
+          'description',
+          'callDateIso',
+          'callSlot',
+          'callSlotId',
+          'status',
+          'notes',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.name is string && data.name.size() >= 2 && data.name.size() <= 100 &&
+        isValidEmail(data.email) &&
+        data.phone is string && data.phone.size() <= 25 &&
+        isValidService(data.serviceType) &&
+        isValidBudget(data.budget) &&
+        data.description is string && data.description.size() >= 10 && data.description.size() <= 2000 &&
+        data.callDateIso is string && data.callDateIso.size() <= 10 &&
+        data.callSlot is string && data.callSlot.size() <= 40 &&
+        data.callSlotId is string && data.callSlotId.size() <= 32 &&
+        isValidEnquiryStatus(data.status) &&
+        data.notes is string && data.notes.size() <= 1500 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp &&
+        data.updatedAt == request.time;
+    }
+
+    // ---- Non-PII public discovery call slot availability ----
+    match /bookedSlots/{slotId} {
+      allow get: if isValidId(slotId);
+      allow list: if resource.data.status in ['booked', 'blocked'];
+
+      allow create: if isValidId(slotId) &&
+        isValidBookedSlot(incoming(), slotId) &&
+        incoming().createdAt == request.time &&
+        (
+          incoming().status == 'booked' ||
+          (incoming().status == 'blocked' && isAdmin())
+        );
+
+      allow update: if isAdmin() &&
+        isValidId(slotId) &&
+        isValidBookedSlot(incoming(), slotId) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status']);
+
+      allow delete: if isAdmin() && isValidId(slotId);
+    }
+
+    // ---- Private client project enquiries (strict PII isolation) ----
+    match /enquiries/{enquiryId} {
+      allow get: if isAdmin() && isValidId(enquiryId);
+      allow list: if isAdmin() && resource.data.status in ['new', 'contacted', 'scheduled', 'archived'];
+
+      allow create: if isValidId(enquiryId) &&
+        isValidEnquiryCreate(incoming()) &&
+        (
+          incoming().callSlotId == '' ||
+          (
+            !exists(/databases/$(database)/documents/bookedSlots/$(incoming().callSlotId)) &&
+            existsAfter(/databases/$(database)/documents/bookedSlots/$(incoming().callSlotId))
+          )
+        );
+
+      allow update: if isAdmin() &&
+        isValidId(enquiryId) &&
+        isValidEnquiryUpdate(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().name == existing().name &&
+        incoming().email == existing().email &&
+        incoming().phone == existing().phone &&
+        incoming().serviceType == existing().serviceType &&
+        incoming().budget == existing().budget &&
+        incoming().description == existing().description &&
+        incoming().callDateIso == existing().callDateIso &&
+        incoming().callSlot == existing().callSlot &&
+        incoming().callSlotId == existing().callSlotId &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'notes', 'updatedAt']);
+
+      allow delete: if isAdmin() && isValidId(enquiryId);
+    }
+
+    // ---- Admin role allowlist (server/console managed only) ----
+    match /admins/{uid} {
+      allow get: if isSignedIn() && isValidId(uid) && (request.auth.uid == uid || isAdmin());
+      allow list, write: if false;
+    }
+  }
+}
