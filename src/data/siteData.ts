@@ -70,7 +70,7 @@ export interface ContactChannel {
 }
 
 export const HERO_IMAGE = {
-  src: 'https://lh3.googleusercontent.com/aida/ALJJyrAIMg-XOxO5Kx-6HQwYvI5atRXGHvAnrBcqfQP-52aZDF95oKikd630wtT-jRd7lfJebnd54XBXh2of5gncYlrraKRCIte7EufME134NaJZfvqVioP6ExnqCpw_XjZHEsacLS4MKN1oGlwwQ2D0TWO0Hj0uRmfJ2vhipf6lepdnPLRR_iDWUPXepfN0B1DxwPIwLNB4Gb7G9cYwjfQ_4cJKw3YqpamZ3uJeeTyek4Il5DBHRWMPfZc2g38JugpSmeY',
+  src: '/src/assets/images/hero_nexora_screens_1798128230498.jpg',
   alt: 'Abstract 3D composition of layered translucent glass screens with thin amber-gold and teal circuit lines',
 };
 
@@ -93,8 +93,7 @@ export const PROJECTS: ProjectItem[] = [
     title: 'Sri Bounce Ladies Parlour',
     description:
       'A beauty parlour website with services, festive packages and online appointment booking.',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrAikJVHw9Hir6rqC7-VhTlHmQiGsoZFimfBsP6uuV0ZrMghCPH5L1UqVgYx2AZZ5-PKX-o8VWA-5VPjLGJRJTKggxtDX9KrEWlsUVdmY55dVSezFg2W9pUVOrsJjZbDA5jbeQczfUVSnhNFOklz4QVnMe7vFam1YrCCQc83Jd2eMSVIxYvGFfoJLKV0fxKwRJ4LIoI71GUWuls7yfoc3JnSbtqmKpcDufo-n68dIBkUfVySTwB887X2jtDOgD0',
+    image: '/src/assets/images/project_sri_bounce_1798128230682.jpg',
     imageAlt:
       'Sri Bounce Ladies Parlour website preview showing services, festive packages, and online booking',
     tags: ['NEXT.JS', 'TAILWIND CSS', 'BOOKING SYSTEM'],
@@ -118,8 +117,7 @@ export const PROJECTS: ProjectItem[] = [
     title: 'PulseMetrics Dashboard',
     description:
       'Real-time SaaS analytics workspace with custom cohort tracking and reporting.',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrBFARdmQ1Jzlf3yqGstjfqZVUGwvK0Y9lcdQBLp73eWSJlCQkr3Fiz5OXHU3LIdJxpOZ5w1zdg6zAR2CBjW6juD5UeE0HNbYAam5HAcFYYRuRatA676j0j4YSEi7XCVKJUrJCEUhFnAE_J3QN3PLbOjOQPLzisfPLEleeJ-pefVwaP3zBaXGincObnPohcubOOO63M1XYCNpBJggZA7CfKE3RZsUNjvjz1NbhNjpAPCFOO6fLQ0lQG0tycRLK51qbY',
+    image: '/src/assets/images/project_pulsemetrics_1798128231523.jpg',
     imageAlt: 'PulseMetrics SaaS analytics dashboard preview',
     tags: ['REACT', 'TYPESCRIPT', 'NODE.JS'],
     category: 'SaaS Web Application',
@@ -139,8 +137,7 @@ export const PROJECTS: ProjectItem[] = [
     title: 'VervePay Studio',
     description:
       'Editorial product landing page engineered for sub-second load times and conversions.',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrD4_cTotMbs5jHI2A1wRhS-e9t4sACjUPyUqiig_kjvibruFrNCo4d7rLcVBjVEmH_zE0SoRofdDBLx1i7-BMNNPsUudDGaVRg9-fzYnI8ZDlbRpOkIIzGaaCG24v8l7qhte-PMAyrBbjczKhLRJZ9j1QgFH0-4eaLaUQHt63TP54XCBNI7S5s7_fOtDD180gPJWt8zi6iI-G85IK4tCjEYPr0LaaRQxWG6MqGrj604SbWJOSMUxO4coBm5y19S3AXZzg',
+    image: '/src/assets/images/project_vervepay_1798128230370.jpg',
     imageAlt: 'VervePay editorial startup landing page preview',
     tags: ['ASTRO', 'TAILWIND', 'SEO'],
     category: 'Product Launch Site',
@@ -286,35 +283,73 @@ export const TIME_SLOTS = [
   { full: '07:30 PM IST', short: '07:30 PM' },
 ] as const;
 
-export const CALENDAR_WEEKS: CalendarDay[][] = [
-  [
-    { iso: '2026-12-21', dayNumber: '21', label: 'Dec 21', monthHeading: 'December 2026', weekday: 'MO', available: false },
-    { iso: '2026-12-22', dayNumber: '22', label: 'Dec 22', monthHeading: 'December 2026', weekday: 'TU', available: true },
-    { iso: '2026-12-23', dayNumber: '23', label: 'Dec 23', monthHeading: 'December 2026', weekday: 'WE', available: true },
-    { iso: '2026-12-24', dayNumber: '24', label: 'Dec 24', monthHeading: 'December 2026', weekday: 'TH', available: true },
-    { iso: '2026-12-25', dayNumber: '25', label: 'Dec 25', monthHeading: 'December 2026', weekday: 'FR', available: true },
-    { iso: '2026-12-26', dayNumber: '26', label: 'Dec 26', monthHeading: 'December 2026', weekday: 'SA', available: true },
-    { iso: '2026-12-27', dayNumber: '27', label: 'Dec 27', monthHeading: 'December 2026', weekday: 'SU', available: false },
-  ],
-  [
-    { iso: '2026-12-28', dayNumber: '28', label: 'Dec 28', monthHeading: 'December 2026', weekday: 'MO', available: true },
-    { iso: '2026-12-29', dayNumber: '29', label: 'Dec 29', monthHeading: 'December 2026', weekday: 'TU', available: true },
-    { iso: '2026-12-30', dayNumber: '30', label: 'Dec 30', monthHeading: 'December 2026', weekday: 'WE', available: true },
-    { iso: '2026-12-31', dayNumber: '31', label: 'Dec 31', monthHeading: 'December 2026', weekday: 'TH', available: true },
-    { iso: '2027-01-01', dayNumber: '1', label: 'Jan 1', monthHeading: 'January 2027', weekday: 'FR', available: false },
-    { iso: '2027-01-02', dayNumber: '2', label: 'Jan 2', monthHeading: 'January 2027', weekday: 'SA', available: true },
-    { iso: '2027-01-03', dayNumber: '3', label: 'Jan 3', monthHeading: 'January 2027', weekday: 'SU', available: false },
-  ],
-  [
-    { iso: '2027-01-04', dayNumber: '4', label: 'Jan 4', monthHeading: 'January 2027', weekday: 'MO', available: true },
-    { iso: '2027-01-05', dayNumber: '5', label: 'Jan 5', monthHeading: 'January 2027', weekday: 'TU', available: true },
-    { iso: '2027-01-06', dayNumber: '6', label: 'Jan 6', monthHeading: 'January 2027', weekday: 'WE', available: true },
-    { iso: '2027-01-07', dayNumber: '7', label: 'Jan 7', monthHeading: 'January 2027', weekday: 'TH', available: true },
-    { iso: '2027-01-08', dayNumber: '8', label: 'Jan 8', monthHeading: 'January 2027', weekday: 'FR', available: true },
-    { iso: '2027-01-09', dayNumber: '9', label: 'Jan 9', monthHeading: 'January 2027', weekday: 'SA', available: true },
-    { iso: '2027-01-10', dayNumber: '10', label: 'Jan 10', monthHeading: 'January 2027', weekday: 'SU', available: false },
-  ],
-];
+const WEEKDAY_LABELS = ['MO', 'TU', 'WE', 'TH', 'FR', 'SA', 'SU'] as const;
+
+function getTodayIsoInIst(): string {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Kolkata',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).formatToParts(new Date());
+  const y = parts.find((p) => p.type === 'year')?.value ?? '2026';
+  const m = parts.find((p) => p.type === 'month')?.value ?? '12';
+  const d = parts.find((p) => p.type === 'day')?.value ?? '24';
+  return `${y}-${m}-${d}`;
+}
+
+function buildUpcomingCalendarWeeks(weekCount = 4): CalendarDay[][] {
+  const todayIso = getTodayIsoInIst();
+  const [ty, tm, td] = todayIso.split('-').map(Number);
+  const todayUtc = new Date(Date.UTC(ty, tm - 1, td));
+  // Convert JS day (0=Sun..6=Sat) to Monday-based offset (0=Mon..6=Sun)
+  const monOffset = (todayUtc.getUTCDay() + 6) % 7;
+  const startMonday = new Date(todayUtc);
+  startMonday.setUTCDate(todayUtc.getUTCDate() - monOffset);
+
+  const shortMonthFmt = new Intl.DateTimeFormat('en-US', {
+    month: 'short',
+    day: 'numeric',
+    timeZone: 'UTC',
+  });
+  const monthYearFmt = new Intl.DateTimeFormat('en-US', {
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+
+  const weeks: CalendarDay[][] = [];
+  for (let w = 0; w < weekCount; w++) {
+    const week: CalendarDay[] = [];
+    for (let d = 0; d < 7; d++) {
+      const date = new Date(startMonday);
+      date.setUTCDate(startMonday.getUTCDate() + w * 7 + d);
+      const iso = date.toISOString().slice(0, 10);
+      const isSunday = d === 6;
+      const isPast = iso < todayIso;
+      week.push({
+        iso,
+        dayNumber: String(date.getUTCDate()),
+        label: shortMonthFmt.format(date),
+        monthHeading: monthYearFmt.format(date),
+        weekday: WEEKDAY_LABELS[d],
+        available: !isSunday && !isPast,
+      });
+    }
+    weeks.push(week);
+  }
+  return weeks;
+}
+
+export const CALENDAR_WEEKS: CalendarDay[][] = buildUpcomingCalendarWeeks(4);
+
+export function getInitialAvailableDayIso(): string {
+  for (const week of CALENDAR_WEEKS) {
+    const first = week.find((d) => d.available);
+    if (first) return first.iso;
+  }
+  return CALENDAR_WEEKS[0][0].iso;
+}
 
 export const CONTACT_CHANNELS: ContactChannel[] = [
   {

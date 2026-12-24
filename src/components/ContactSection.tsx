@@ -15,6 +15,7 @@ import {
   BudgetRange,
   CALENDAR_WEEKS,
   CONTACT_CHANNELS,
+  getInitialAvailableDayIso,
   SERVICES,
   ServiceName,
   TIME_SLOTS,
@@ -79,7 +80,9 @@ export function ContactSection({
   const [slotsError, setSlotsError] = useState<string | null>(null);
 
   const [weekIndex, setWeekIndex] = useState(0);
-  const [selectedDayIso, setSelectedDayIso] = useState('2026-12-22');
+  const [selectedDayIso, setSelectedDayIso] = useState<string>(() =>
+    getInitialAvailableDayIso()
+  );
   const [selectedSlotFull, setSelectedSlotFull] = useState<TimeSlotLabel>(
     TIME_SLOTS[0].full
   );
